@@ -4,14 +4,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Comunitatea de Tehnologii Web 2025</title>
+    <title>Comunitatea de Tehnologii Web 2026</title>
     <link rel="stylesheet" href="{% static 'CSS/home_style.css' %}">
     <link rel="stylesheet" href="{% static 'CSS/cursor.css' %}">
 </head>
 <body>
 <header>
     <div class="container">
-        <h1>Comunitatea de Tehnologii Web 2025</h1>
+        <h1>Comunitatea de Tehnologii Web 2026</h1>
         <nav>
             <a href="{% url 'home' %}">Acasă</a>
             <a href="{% url 'login' %}">Autentificare</a>
@@ -45,15 +45,39 @@
             <a href="{% url 'meals' %}">Rețete (API)</a>
         </div>
     </section>
+
+    <section class="reviews">
+        <div class="reviews-header">
+            <h2>Reviews</h2>
+            <a href="{% url 'submit_review' %}" class="btn">Leave a Review</a>
+        </div>
+        <ul class="review-list">
+            {% for review in reviews %}
+            <li class="review-card">
+                <p class="review-meta"><strong>{{ review.email }}</strong> <span>({{ review.date|date:"d.m.Y H:i" }})</span></p>
+                <p class="review-rating">Rating: {{ review.rating }}/5</p>
+                <p class="review-comment">{{ review.comment }}</p>
+                <div class="review-actions">
+                    <a href="{% url 'update_review' review.id %}" class="btn btn-small">Update</a>
+                    <a href="{% url 'delete_review' review.id %}" class="btn btn-small btn-danger">Delete</a>
+                </div>
+            </li>
+            {% empty %}
+            <li class="review-empty">Nu există încă review-uri. Fii primul care lasă unul!</li>
+            {% endfor %}
+        </ul>
+    </section>
 </main>
 
 <footer>
     <div class="container">
-        <p>&copy; 2025 Comunitatea de Tehnologii Web</p>
+        <p>&copy; 2026 Comunitatea de Tehnologii Web</p>
         <p>
             <a href="https://www.uvt.ro" target="_blank" rel="noopener noreferrer">Universitatea de Vest din Timișoara</a> |
             <a href="https://inf.uvt.ro" target="_blank" rel="noopener noreferrer">Facultatea de Informatică</a>
         </p>
     </div>
 </footer>
-<script src="{% static 'TS/
+<script src="{% static 'TS/cursor.js' %}" defer></script>
+</body>
+</html>
